@@ -92,7 +92,7 @@ Todas do [Pexels](https://www.pexels.com/license/) (uso livre, inclusive comerci
 
 | Arquivo (`assets/img/fotos/`) | Onde aparece | Pexels |
 |---|---|---|
-| (dentro do `index.html`) | fundo do início: aeroporto ao entardecer, embutido no HTML em WebP (computador e celular) | 31075568 |
+| `hero-aeroporto.webp` e `hero-aeroporto-celular.webp` | fundo do início: aeroporto ao entardecer (computador e celular) | 31075568 |
 | `faz-cotacao-*` | galeria "A LCM Express faz por você": Cotação | 6169160 |
 | `faz-documentacao-*` | galeria: Toda a documentação | 6169871 |
 | `faz-embalagem-*` | galeria: Orientação de embalagem | 6169019 |
