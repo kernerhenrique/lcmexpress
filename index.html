@@ -21,20 +21,20 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="/assets/img/fotos/hero-aeroporto-celular.webp" media="(max-width: 699px)" fetchpriority="high">
-<link rel="preload" as="image" href="/assets/img/fotos/hero-aeroporto.webp" media="(min-width: 700px)" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/img/fotos/hero-pista-celular.webp" media="(max-width: 699px)" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/img/fotos/hero-pista.webp" media="(min-width: 700px)" fetchpriority="high">
 <link rel="stylesheet" href="/assets/css/site.css">
 <style>
-/* início: foto do aeroporto ao entardecer ocupando a largura toda (espelhada para o avião ficar à direita do texto) */
+/* início: avião na pista ao anoitecer, ocupando a largura toda (o avião fica à direita do texto) */
 .hero-fundo picture { display: block; width: 100%; height: 100%; }
-.hero-fundo img { object-position: 50% 62%; transform: translate3d(0, var(--py, 0px), 0) scale(-1.1, 1.1); }
+.hero-fundo img { object-position: 74% 50%; }
+@media (min-width: 700px) { .hero-fundo img { object-position: 88% 78%; } }
 @media (min-width: 960px) {
   .hero-fundo { left: 0; }
   .hero::before { background:
     linear-gradient(90deg, rgba(6,23,35,.94) 0%, rgba(6,23,35,.82) 30%, rgba(6,23,35,.42) 58%, rgba(6,23,35,.16) 100%),
     linear-gradient(180deg, rgba(6,23,35,.55) 0%, rgba(6,23,35,0) 24%, rgba(6,23,35,0) 55%, rgba(6,23,35,.94) 100%); }
 }
-@media (prefers-reduced-motion: reduce) { .hero-fundo img { transform: scaleX(-1); } }
 </style>
 <script>(function(d){d.classList.add('js');try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('lcm-abertura')){d.classList.add('abre');sessionStorage.setItem('lcm-abertura','1');}}catch(e){}})(document.documentElement);</script>
 <script type="application/ld+json">
@@ -113,7 +113,7 @@
   <!-- ============ INÍCIO ============ -->
   <section class="hero" aria-labelledby="hero-titulo">
     <div class="hero-fundo" aria-hidden="true">
-      <picture><source media="(min-width: 700px)" width="3000" height="2000" srcset="/assets/img/fotos/hero-aeroporto.webp"><img src="/assets/img/fotos/hero-aeroporto-celular.webp" width="1500" height="3250" alt="" fetchpriority="high" decoding="async"></picture>
+      <picture><source media="(min-width: 700px)" width="2000" height="1333" srcset="/assets/img/fotos/hero-pista.webp"><img src="/assets/img/fotos/hero-pista-celular.webp" width="923" height="2000" alt="" fetchpriority="high" decoding="async"></picture>
     </div>
     <div class="wrap hero-in">
       <div class="hero-txt">

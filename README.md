@@ -88,11 +88,12 @@ Precisa do Playwright instalado (`npm i -D playwright`).
 
 ## 8. Créditos das fotos
 
-Todas do [Pexels](https://www.pexels.com/license/) (uso livre, inclusive comercial, sem precisar citar). O número é o da foto no Pexels: `https://www.pexels.com/photo/<número>/`.
+A foto do início veio do **Canva** (foto Pro, pela conta Canva Pro da EstudioHK): `hero-pista.webp` (computador) e `hero-pista-celular.webp` (celular), avião na pista ao anoitecer.
+
+As demais são do [Pexels](https://www.pexels.com/license/) (uso livre, inclusive comercial, sem precisar citar). O número é o da foto no Pexels: `https://www.pexels.com/photo/<número>/`.
 
 | Arquivo (`assets/img/fotos/`) | Onde aparece | Pexels |
 |---|---|---|
-| `hero-aeroporto.webp` e `hero-aeroporto-celular.webp` | fundo do início: aeroporto ao entardecer (computador e celular) | 31075568 |
 | `faz-cotacao-*` | galeria "A LCM Express faz por você": Cotação | 6169160 |
 | `faz-documentacao-*` | galeria: Toda a documentação | 6169871 |
 | `faz-embalagem-*` | galeria: Orientação de embalagem | 6169019 |
