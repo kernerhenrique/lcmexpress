@@ -92,8 +92,7 @@ Todas do [Pexels](https://www.pexels.com/license/) (uso livre, inclusive comerci
 
 | Arquivo (`assets/img/fotos/`) | Onde aparece | Pexels |
 |---|---|---|
-| `hero-carga-*` | foto grande do início | 41584847 |
-| `cargueiro-*` | seção Centro autorizado FedEx | 31719403 |
+| `hero-carga-*` | fundo do início | 41584847 |
 | `serv-documentos-*` | aba Documentos | 6077600 |
 | `serv-encomendas-*` | aba Encomendas e amostras | 4440789 |
 | `serv-cargas-*` | aba Cargas | 4481534 |

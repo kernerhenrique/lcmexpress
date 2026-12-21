@@ -54,8 +54,8 @@
 
   /* parallax das fotos grandes */
   // folga: quanto a foto pode andar sem mostrar borda (depende do zoom de cada uma no CSS)
-  var par = $$('.hero-foto img, .dif-fundo img, .revela img').map(function (img) {
-    var rev = img.closest('.revela'), hp = img.closest('.hero-quadro');
+  var par = $$('.hero-fundo img, .dif-fundo img, .revela img').map(function (img) {
+    var rev = img.closest('.revela'), hp = img.closest('.hero');
     return { img: img, box: rev || hp || img.closest('section'), k: hp ? .1 : rev ? .05 : .18, folga: hp ? .045 : rev ? .05 : 1 };
   });
   var parPend = false;
@@ -123,9 +123,8 @@
     deitado = Math.abs(n1.top - n2.top) < 4;
     var st = trilho.style;
     if (deitado) {
-      st.top = (n1.top + n1.height / 2 - cx.top - 1) + 'px'; st.height = '';
-      st.left = (n1.left + n1.width / 2 - cx.left) + 'px';
-      st.width = Math.max(0, (n2.left + n2.width / 2) - (n1.left + n1.width / 2)) + 'px';
+      // a linha corre por cima das quatro colunas (posição no CSS)
+      st.top = ''; st.height = ''; st.left = ''; st.width = '';
     } else {
       st.left = ''; st.width = '';
       st.top = (n1.top + n1.height / 2 - cx.top) + 'px';
@@ -140,7 +139,7 @@
     if (deitado) {
       // no computador a linha corre da esquerda para a direita enquanto a seção sobe na tela
       p = Math.min(1, Math.max(0, (vh * .86 - r.top) / (vh * .42)));
-      etapas.forEach(function (e) { var n = $('.n', e).getBoundingClientRect(), f = r.width ? (n.left + n.width / 2 - r.left) / r.width : 0; e.classList.toggle('feita', p > .01 && p >= f - .001); });
+      etapas.forEach(function (e) { var b = e.getBoundingClientRect(), f = r.width ? (b.left - r.left) / r.width : 0; e.classList.toggle('feita', p >= f + .02); });
     } else {
       var alvo = vh * .62;
       p = r.height ? Math.min(1, Math.max(0, (alvo - r.top) / r.height)) : 0;

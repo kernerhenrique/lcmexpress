@@ -21,6 +21,7 @@ const ok = (c, m) => { console.log((c ? 'ok    ' : 'FALHA ') + m); if (!c) falha
   ok(await p.locator('#fedex h2').count() === 1 && (await p.innerText('.rod-copy')).includes('marca registrada da Federal Express'), 'seção FedEx e aviso de marca no rodapé');
   ok(await p.locator('img[src*="fedex" i], img[alt*="fedex" i]').count() === 0, 'sem logo da FedEx (só texto)');
   // globo gira e troca de destino
+  await p.locator('#globo').scrollIntoViewIfNeeded(); await p.waitForTimeout(800);
   ok(await p.isVisible('#globo') && await p.isVisible('#globo-pausa'), 'globo em canvas com botão Pausar');
   const d1 = await p.textContent('#globo-dest'); await p.waitForTimeout(8500); const d2 = await p.textContent('#globo-dest');
   ok(d1 !== d2, 'globo troca de destino sozinho (' + d1 + ' → ' + d2 + ')');

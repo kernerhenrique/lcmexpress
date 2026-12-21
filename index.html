@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="/assets/img/fotos/hero-carga-1400.webp" imagesrcset="/assets/img/fotos/hero-carga-800.webp 800w, /assets/img/fotos/hero-carga-1400.webp 1400w, /assets/img/fotos/hero-carga-2200.webp 2200w" imagesizes="(min-width: 1360px) 1300px, 100vw" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/img/fotos/hero-carga-1400.webp" imagesrcset="/assets/img/fotos/hero-carga-800.webp 800w, /assets/img/fotos/hero-carga-1400.webp 1400w, /assets/img/fotos/hero-carga-2200.webp 2200w" imagesizes="(min-width: 960px) 72vw, 100vw" fetchpriority="high">
 <link rel="stylesheet" href="/assets/css/site.css">
 <script>(function(d){d.classList.add('js');try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('lcm-abertura')){d.classList.add('abre');sessionStorage.setItem('lcm-abertura','1');}}catch(e){}})(document.documentElement);</script>
 <script type="application/ld+json">
@@ -99,12 +99,13 @@
 
   <!-- ============ INÍCIO ============ -->
   <section class="hero" aria-labelledby="hero-titulo">
-    <div class="wrap hero-topo">
+    <div class="hero-fundo" aria-hidden="true">
+      <img src="/assets/img/fotos/hero-carga-1400.webp" srcset="/assets/img/fotos/hero-carga-800.webp 800w, /assets/img/fotos/hero-carga-1400.webp 1400w, /assets/img/fotos/hero-carga-2200.webp 2200w" sizes="(min-width: 960px) 72vw, 100vw" width="2200" height="1467" alt="" fetchpriority="high" decoding="async">
+    </div>
+    <div class="wrap hero-in">
       <div class="hero-txt">
         <p class="sobre-tit">Centro autorizado FedEx · Vitória/ES</p>
         <h1 id="hero-titulo">Envios nacionais e internacionais de <em>documentos, encomendas e cargas.</em></h1>
-      </div>
-      <div class="hero-lado">
         <p class="lead">Além de ser um Centro Autorizado FedEx, a LCM Express trabalha em parceria, também, com outras empresas courier de âmbito internacional, oferecendo a seus clientes a melhor relação custo/benefício ou a que melhor satisfaça às suas necessidades, preparando os documentos necessários para embarque, agendando a coleta em seu endereço e acompanhando o trânsito até a entrega final.</p>
         <div class="acoes">
           <a class="btn btn-pri btn-g" href="#cotacao">Solicitar cotação <svg class="ic"><use href="#i-seta"/></svg></a>
@@ -116,25 +117,11 @@
           <li><svg class="ic"><use href="#i-check"/></svg>Acompanhamento até a entrega</li>
         </ul>
       </div>
-    </div>
-    <div class="hero-palco">
-      <div class="hero-quadro">
-        <div class="hero-foto" aria-hidden="true">
-          <img src="/assets/img/fotos/hero-carga-1400.webp" srcset="/assets/img/fotos/hero-carga-800.webp 800w, /assets/img/fotos/hero-carga-1400.webp 1400w, /assets/img/fotos/hero-carga-2200.webp 2200w" sizes="(min-width: 1360px) 1300px, 100vw" width="2200" height="1100" alt="" fetchpriority="high" decoding="async">
-        </div>
+      <div class="hero-lado">
         <a class="selo-fedex" href="#fedex"><svg class="ic"><use href="#i-selo"/></svg><span><b>Centro autorizado FedEx</b><small>Ponto oficial de coleta e postagem em Vitória/ES</small></span></a>
-        <div class="globo-bloco">
-          <figure class="globo" aria-hidden="true">
-          <canvas id="globo" width="520" height="520"></canvas>
-          <noscript><img src="/assets/img/globo.svg" width="520" height="520" alt=""></noscript>
-        </figure>
-          <div class="globo-leg" hidden>
-          <p><span class="sr">Rota em destaque: </span><b>Vitória</b> <span aria-hidden="true">→</span> <b id="globo-dest">Miami</b></p>
-          <button type="button" id="globo-pausa" aria-pressed="false"><svg class="ic"><use href="#i-pausa"/></svg><span>Pausar</span></button>
-        </div>
-        </div>
       </div>
-      <!-- ============ NÚMEROS ============ -->
+    </div>
+    <div class="wrap">
       <section class="numeros" aria-label="A LCM Express em números">
         <div class="numeros-in">
           <div class="num"><strong>1997</strong><span>Ano de fundação</span></div>
@@ -150,9 +137,18 @@
   <section class="secao alt fedex" id="fedex" aria-labelledby="fdx-titulo">
     <div class="wrap fedex-in">
       <div class="fedex-visual">
-        <figure class="foto revela fedex-foto" aria-hidden="true">
-          <img src="/assets/img/fotos/cargueiro-1000.webp" srcset="/assets/img/fotos/cargueiro-600.webp 600w, /assets/img/fotos/cargueiro-1000.webp 1000w, /assets/img/fotos/cargueiro-1400.webp 1400w" sizes="(min-width: 960px) 480px, 100vw" width="1000" height="1250" alt="" loading="lazy" decoding="async">
+        <div class="fedex-globo">
+          <div class="globo-bloco">
+          <figure class="globo" aria-hidden="true">
+          <canvas id="globo" width="520" height="520"></canvas>
+          <noscript><img src="/assets/img/globo.svg" width="520" height="520" alt=""></noscript>
         </figure>
+          <div class="globo-leg" hidden>
+          <p><span class="sr">Rota em destaque: </span><b>Vitória</b> <span aria-hidden="true">→</span> <b id="globo-dest">Miami</b></p>
+          <button type="button" id="globo-pausa" aria-pressed="false"><svg class="ic"><use href="#i-pausa"/></svg><span>Pausar</span></button>
+        </div>
+        </div>
+        </div>
         <div class="fedex-giro" aria-hidden="true">
           <svg viewBox="0 0 200 200" focusable="false"><defs><path id="giro-c" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs><text><textPath href="#giro-c" textLength="472">CENTRO AUTORIZADO FEDEX · VITÓRIA/ES · DESDE 1997 ·</textPath></text></svg>
           <svg class="ic"><use href="#i-selo"/></svg>
