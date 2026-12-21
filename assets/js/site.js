@@ -13,9 +13,11 @@
   function marcaRolagem() {
     var y = scrollY, alto = document.documentElement.scrollHeight - innerHeight;
     topo.classList.toggle('rolou', y > 8);
-    topo.classList.toggle('esconde', y > 480 && y > ultimoY + 4 && !nav.classList.contains('aberto'));
-    if (y < ultimoY - 4 || y < 480) topo.classList.remove('esconde');
-    ultimoY = y;
+    /* só troca de estado depois de um trecho contínuo na mesma direção (a rolagem lenta do celular não faz a barra tremer) */
+    var yc = Math.max(0, Math.min(y, alto)), escondido = topo.classList.contains('esconde');
+    if (yc < 480 || nav.classList.contains('aberto')) { topo.classList.remove('esconde'); ultimoY = yc; }
+    else if (escondido) { if (yc > ultimoY) ultimoY = yc; else if (ultimoY - yc > 40) { topo.classList.remove('esconde'); ultimoY = yc; } }
+    else { if (yc < ultimoY) ultimoY = yc; else if (yc - ultimoY > 16) { topo.classList.add('esconde'); ultimoY = yc; } }
     if (barra) barra.style.setProperty('--p', alto > 0 ? Math.min(1, y / alto) : 0);
   }
   addEventListener('scroll', marcaRolagem, { passive: true }); marcaRolagem();

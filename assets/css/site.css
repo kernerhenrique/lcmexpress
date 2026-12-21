@@ -73,7 +73,7 @@ button, input, textarea { font: inherit; color: inherit; }
 /* ---------- cabeçalho (flutuante) ---------- */
 .topo { position: fixed; top: 12px; left: 0; right: 0; z-index: 50; pointer-events: none; transition: transform .35s var(--ease); }
 .topo-in { pointer-events: auto; position: relative; display: flex; align-items: center; gap: 20px; min-height: 64px; width: calc(100% - 2 * var(--gut) + 16px); max-width: calc(var(--wrap) + 40px); padding: 0 10px 0 18px; border-radius: 16px; background: rgba(255,255,255,.9); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 10px 30px rgba(6,23,35,.18); }
-@media (max-width: 767px) { .topo { top: 8px; } .topo-in { width: calc(100% - 16px); padding-left: 12px; } }
+@media (max-width: 767px) { .topo { top: 8px; } }
 .topo.esconde { transform: translateY(calc(-100% - 16px)); }
 .marca { display: flex; flex-direction: column; align-items: center; gap: 1px; padding-block: 6px; text-decoration: none; color: var(--tinta); margin-right: auto; transition: transform .25s var(--ease); }
 .marca:hover { transform: scale(1.04); }
@@ -101,6 +101,18 @@ button, input, textarea { font: inherit; color: inherit; }
   .nav a:last-child { border-bottom: 0; }
 }
 @keyframes desce { from { opacity: 0; transform: translateY(-8px); } }
+@media (max-width: 767px) {
+  /* celular: barra mais baixa, em vidro azul-noite (combina com o início e não chama tanta atenção quanto o branco) */
+  .topo { top: 8px; }
+  .topo-in { width: calc(100% - 16px); min-height: 50px; gap: 12px; padding: 0 5px 0 10px; border-radius: 14px; background: rgba(7,24,37,.94); border: 1px solid rgba(255,255,255,.12); box-shadow: 0 6px 18px rgba(6,23,35,.22); }
+  .marca { padding-block: 4px; }
+  .marca-lin { gap: 7px; }
+  .marca img { height: 27px; filter: brightness(1.35) saturate(1.1); }
+  .marca b { font-size: 16px; color: #fff; }
+  .marca-desde { font-size: 8.5px; letter-spacing: .14em; color: #A9C8DD; }
+  .menu-btn { width: 40px; height: 40px; color: #fff; background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.18); }
+  .menu-btn:hover { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.34); }
+}
 
 /* ---------- início: foto escura de fundo, texto à esquerda e os números grandes na base ---------- */
 .hero { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; min-height: min(100svh, 980px); background: var(--abismo); color: #fff; }
