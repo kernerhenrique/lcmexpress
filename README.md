@@ -93,12 +93,12 @@ Todas do [Pexels](https://www.pexels.com/license/) (uso livre, inclusive comerci
 | Arquivo (`assets/img/fotos/`) | Onde aparece | Pexels |
 |---|---|---|
 | `hero-carga-*` | fundo do início | 41584847 |
-| `faz-cotacao-*` | galeria "A LCM Express faz por você": Cotação | 859264 |
-| `faz-documentacao-*` | galeria: Toda a documentação | 8730998 |
-| `faz-embalagem-*` | galeria: Orientação de embalagem | 4247766 |
-| `faz-coleta-*` | galeria: Agendamento da coleta | 13443801 |
-| `faz-rastreamento-*` | galeria: Rastreamento | 5025493 |
-| `faz-pendencias-*` | galeria: Resolução de pendências | 7504886 |
+| `faz-cotacao-*` | galeria "A LCM Express faz por você": Cotação | 6169160 |
+| `faz-documentacao-*` | galeria: Toda a documentação | 6169871 |
+| `faz-embalagem-*` | galeria: Orientação de embalagem | 6169019 |
+| `faz-coleta-*` | galeria: Agendamento da coleta | 6169191 |
+| `faz-rastreamento-*` | galeria: Rastreamento | 6169141 |
+| `faz-pendencias-*` | galeria: Resolução de pendências | 12903243 |
 | `ceu-asa-*` | fundo de "Por que a LCM Express" | 39188006 |
 
 As ilustrações das abas de Serviços (`assets/img/ilustra/`: documentos, encomendas e cargas) foram desenhadas para o site, em SVG, nas cores da LCM.
