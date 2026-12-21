@@ -330,7 +330,7 @@
     var ctx = cv.getContext('2d'), T = window.LCM_TERRA, N = T.length / 2, RAD = Math.PI / 180;
     var COR = '#CCF967', TINTA = '#FFFFFF', CONTORNO = '#061723';   // globo sobre o fundo escuro do topo
     var VIX = [-40.29, -20.32];
-    var DEST = [['Miami', -80.19, 25.76], ['Lisboa', -9.14, 38.72], ['Santiago', -70.67, -33.45], ['Londres', -0.13, 51.51], ['Joanesburgo', 28.05, -26.2], ['Nova York', -74.0, 40.71], ['Buenos Aires', -58.38, -34.6], ['Frankfurt', 8.68, 50.11], ['Cidade do México', -99.13, 19.43], ['Dubai', 55.27, 25.2], ['Toronto', -79.38, 43.65], ['Tóquio', 139.69, 35.69]];
+    var DEST = [['Lisboa', -9.14, 38.72], ['Miami', -80.19, 25.76], ['Joanesburgo', 28.05, -26.2], ['Tóquio', 139.69, 35.69], ['Buenos Aires', -58.38, -34.6], ['Londres', -0.13, 51.51], ['Dubai', 55.27, 25.2], ['Sydney', 151.21, -33.87], ['Frankfurt', 8.68, 50.11], ['Xangai', 121.47, 31.23], ['Santiago', -70.67, -33.45], ['Nova York', -74.0, 40.71]];
     // pontos de terra em 3D (calculados uma vez)
     var P = new Float32Array(N * 3);
     for (var k = 0; k < N; k++) { var lo = T[2 * k] / 10 * RAD, la = T[2 * k + 1] / 10 * RAD; P[3 * k] = Math.cos(la) * Math.cos(lo); P[3 * k + 1] = Math.cos(la) * Math.sin(lo); P[3 * k + 2] = Math.sin(la); }

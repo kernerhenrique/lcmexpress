@@ -93,15 +93,14 @@ Todas do [Pexels](https://www.pexels.com/license/) (uso livre, inclusive comerci
 | Arquivo (`assets/img/fotos/`) | Onde aparece | Pexels |
 |---|---|---|
 | `hero-carga-*` | fundo do início | 41584847 |
-| `serv-documentos-*` | aba Documentos | 6077600 |
-| `serv-encomendas-*` | aba Encomendas e amostras | 4440789 |
-| `serv-cargas-*` | aba Cargas | 4481534 |
-| `faz-cotacao-*` | galeria "A LCM Express faz por você": Cotação | 34211768 |
+| `faz-cotacao-*` | galeria "A LCM Express faz por você": Cotação | 859264 |
 | `faz-documentacao-*` | galeria: Toda a documentação | 8730998 |
-| `faz-embalagem-*` | galeria: Orientação de embalagem | 4247770 |
+| `faz-embalagem-*` | galeria: Orientação de embalagem | 4247766 |
 | `faz-coleta-*` | galeria: Agendamento da coleta | 13443801 |
 | `faz-rastreamento-*` | galeria: Rastreamento | 5025493 |
-| `faz-pendencias-*` | galeria: Resolução de pendências | 7709287 |
+| `faz-pendencias-*` | galeria: Resolução de pendências | 7504886 |
 | `ceu-asa-*` | fundo de "Por que a LCM Express" | 39188006 |
+
+As ilustrações das abas de Serviços (`assets/img/ilustra/`: documentos, encomendas e cargas) foram desenhadas para o site, em SVG, nas cores da LCM.
 
 Nenhuma foto mostra o logotipo da FedEx: a marca aparece só em texto (ver item 4).
