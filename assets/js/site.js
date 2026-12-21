@@ -195,7 +195,8 @@
     function liga() { if (visivel) return; visivel = true; ult = 0; requestAnimationFrame(quadro); }
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { if (en[0].isIntersecting) liga(); else visivel = false; }).observe(onda);
     else liga();
-    onda.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') parado = true; });
+    /* para só com o mouse em cima de um cartão (não no espaço vazio da seção) */
+    onda.addEventListener('pointerover', function (e) { if (e.pointerType === 'mouse') parado = !!e.target.closest('.faz-card'); });
     onda.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') parado = false; });
     var x0 = 0, xa = 0, ta = 0, id = null;
     onda.addEventListener('pointerdown', function (e) {
