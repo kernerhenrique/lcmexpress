@@ -21,8 +21,9 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/img/fotos/hero-carga-1400.webp" imagesrcset="/assets/img/fotos/hero-carga-800.webp 800w, /assets/img/fotos/hero-carga-1400.webp 1400w, /assets/img/fotos/hero-carga-2200.webp 2200w" imagesizes="100vw" fetchpriority="high">
 <link rel="stylesheet" href="/assets/css/site.css">
-<script>document.documentElement.classList.add('js');</script>
+<script>(function(d){d.classList.add('js');try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('lcm-abertura')){d.classList.add('abre');sessionStorage.setItem('lcm-abertura','1');}}catch(e){}})(document.documentElement);</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -67,6 +68,14 @@
   <symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 </svg>
 
+<div class="abertura" aria-hidden="true">
+  <div class="ab-in">
+    <img src="/assets/img/logo-96.webp" width="78" height="48" alt="">
+    <svg class="ab-rota" viewBox="0 0 240 60"><path d="M6 50 C 70 -6, 170 -6, 234 34"/><circle cx="6" cy="50" r="4"/><circle class="ab-fim" cx="234" cy="34" r="4"/></svg>
+  </div>
+</div>
+<div class="progresso" aria-hidden="true"><span></span></div>
+
 <header class="topo" id="topo">
   <div class="wrap topo-in">
     <a class="marca" href="#conteudo">
@@ -90,6 +99,9 @@
 
   <!-- ============ INÍCIO ============ -->
   <section class="hero" aria-labelledby="hero-titulo">
+    <div class="hero-fundo" aria-hidden="true">
+      <img src="/assets/img/fotos/hero-carga-1400.webp" srcset="/assets/img/fotos/hero-carga-800.webp 800w, /assets/img/fotos/hero-carga-1400.webp 1400w, /assets/img/fotos/hero-carga-2200.webp 2200w" sizes="100vw" width="2200" height="1466" alt="" fetchpriority="high" decoding="async">
+    </div>
     <div class="wrap hero-in">
       <div class="hero-txt">
         <p class="sobre-tit">Centro autorizado FedEx · Vitória/ES</p>
@@ -117,6 +129,7 @@
         </div>
       </div>
     </div>
+    <span class="hero-desce" aria-hidden="true"><span></span></span>
   </section>
 
   <!-- ============ NÚMEROS ============ -->
@@ -132,10 +145,15 @@
   <!-- ============ CENTRO AUTORIZADO FEDEX ============ -->
   <section class="secao alt fedex" id="fedex" aria-labelledby="fdx-titulo">
     <div class="wrap fedex-in">
-      <div class="cab rv">
-        <p class="sobre-tit">Centro autorizado FedEx</p>
-        <h2 id="fdx-titulo">A FedEx em Vitória, com atendimento de quem conhece o processo</h2>
-        <p>A LCM Express é um <b>centro autorizado FedEx</b>: tem a permissão oficial da FedEx para atuar como ponto de coleta, postagem e intermediação dos seus serviços. Você faz os seus envios internacionais pela FedEx através da LCM Express, sem precisar ir a um centro da FedEx.</p>
+      <div class="fedex-topo">
+        <div class="cab rv">
+          <p class="sobre-tit">Centro autorizado FedEx</p>
+          <h2 id="fdx-titulo">A FedEx em Vitória, com atendimento de quem conhece o processo</h2>
+          <p>A LCM Express é um <b>centro autorizado FedEx</b>: tem a permissão oficial da FedEx para atuar como ponto de coleta, postagem e intermediação dos seus serviços. Você faz os seus envios internacionais pela FedEx através da LCM Express, sem precisar ir a um centro da FedEx.</p>
+        </div>
+        <figure class="foto revela fedex-foto" aria-hidden="true">
+          <img src="/assets/img/fotos/patio-carga-1000.webp" srcset="/assets/img/fotos/patio-carga-600.webp 600w, /assets/img/fotos/patio-carga-1000.webp 1000w, /assets/img/fotos/patio-carga-1400.webp 1400w" sizes="(min-width: 960px) 440px, 100vw" width="1000" height="1250" alt="" loading="lazy" decoding="async">
+        </figure>
       </div>
       <div class="fedex-cards">
         <div class="fdx rv"><span class="fdx-selo"><svg class="ic"><use href="#i-selo"/></svg>Centro autorizado FedEx</span><h3>Serviços FedEx internacionais</h3><p>Documentos, encomendas e cargas pela rede FedEx, para mais de 200 países.</p></div>
@@ -155,33 +173,43 @@
       </div>
       <div class="servicos rv">
         <div class="abas" role="tablist" aria-label="Tipos de envio">
+          <span class="abas-ind" aria-hidden="true"></span>
           <button type="button" role="tab" id="ab-doc" aria-controls="pn-doc" aria-selected="true"><svg class="ic"><use href="#i-doc"/></svg><span><b>Documentos</b><small>Contratos, certidões, documentos corporativos</small></span></button>
           <button type="button" role="tab" id="ab-enc" aria-controls="pn-enc" aria-selected="false" tabindex="-1"><svg class="ic"><use href="#i-caixa"/></svg><span><b>Encomendas e amostras</b><small>Amostras comerciais, peças, produtos</small></span></button>
           <button type="button" role="tab" id="ab-car" aria-controls="pn-car" aria-selected="false" tabindex="-1"><svg class="ic"><use href="#i-palete"/></svg><span><b>Cargas</b><small>Volumes maiores e envios recorrentes</small></span></button>
         </div>
         <div class="paineis">
           <div class="painel" role="tabpanel" id="pn-doc" aria-labelledby="ab-doc" tabindex="0">
+            <figure class="painel-foto" aria-hidden="true"><img src="/assets/img/fotos/aba-documentos-1000.webp" srcset="/assets/img/fotos/aba-documentos-600.webp 600w, /assets/img/fotos/aba-documentos-1000.webp 1000w, /assets/img/fotos/aba-documentos-1500.webp 1500w" sizes="(min-width: 900px) 760px, 100vw" width="1000" height="688" alt="" loading="lazy" decoding="async"></figure>
+            <div class="painel-corpo">
             <h3>Documentos</h3>
             <p class="painel-lead">Para contratos, certidões, documentos acadêmicos e corporativos que precisam chegar rápido e com comprovação de entrega.</p>
             <div class="painel-cols">
               <div><h4>Você separa</h4><ul class="lista"><li>Os documentos em envelope</li><li>Nome, endereço completo e telefone do destinatário</li></ul></div>
               <div><h4>A LCM Express cuida de</h4><ul class="lista"><li>Emissão do conhecimento de embarque aéreo (AWB)</li><li>Agendamento da coleta no seu endereço</li><li>Número de rastreamento e acompanhamento até a entrega</li></ul></div>
             </div>
+            </div>
           </div>
           <div class="painel" role="tabpanel" id="pn-enc" aria-labelledby="ab-enc" tabindex="0" hidden>
+            <figure class="painel-foto" aria-hidden="true"><img src="/assets/img/fotos/aba-encomendas-1000.webp" srcset="/assets/img/fotos/aba-encomendas-600.webp 600w, /assets/img/fotos/aba-encomendas-1000.webp 1000w, /assets/img/fotos/aba-encomendas-1500.webp 1500w" sizes="(min-width: 900px) 760px, 100vw" width="1000" height="688" alt="" loading="lazy" decoding="async"></figure>
+            <div class="painel-corpo">
             <h3>Encomendas e amostras</h3>
             <p class="painel-lead">Para amostras comerciais, peças de reposição, produtos vendidos ao exterior e outros bens.</p>
             <div class="painel-cols">
               <div><h4>Você separa</h4><ul class="lista"><li>A descrição, a quantidade e o valor de cada item</li><li>O peso e as medidas da caixa</li><li>A nota fiscal, quando houver</li></ul></div>
               <div><h4>A LCM Express cuida de</h4><ul class="lista"><li>Fatura comercial (commercial invoice) e conhecimento de embarque</li><li>Declaração de exportação junto à Receita Federal</li><li>Orientação de embalagem, coleta e acompanhamento</li></ul></div>
             </div>
+            </div>
           </div>
           <div class="painel" role="tabpanel" id="pn-car" aria-labelledby="ab-car" tabindex="0" hidden>
+            <figure class="painel-foto" aria-hidden="true"><img src="/assets/img/fotos/aba-cargas-1000.webp" srcset="/assets/img/fotos/aba-cargas-600.webp 600w, /assets/img/fotos/aba-cargas-1000.webp 1000w, /assets/img/fotos/aba-cargas-1500.webp 1500w" sizes="(min-width: 900px) 760px, 100vw" width="1000" height="688" alt="" loading="lazy" decoding="async"></figure>
+            <div class="painel-corpo">
             <h3>Cargas</h3>
             <p class="painel-lead">Para volumes maiores e empresas que enviam com frequência, com prioridade de embarque e prazos reduzidos.</p>
             <div class="painel-cols">
               <div><h4>Você separa</h4><ul class="lista"><li>O peso e as medidas de cada volume</li><li>Os dados completos do destinatário no exterior</li><li>A nota fiscal, quando houver</li></ul></div>
               <div><h4>A LCM Express cuida de</h4><ul class="lista"><li>Cotação pelo peso considerado de cada volume</li><li>Toda a documentação de exportação</li><li>Agendamento da coleta e acompanhamento do embarque</li></ul></div>
+            </div>
             </div>
           </div>
         </div>
@@ -218,12 +246,17 @@
           </ul>
         </div>
       </div>
-      <ol class="etapas" id="etapas">
-        <li class="etapa"><span class="n">01</span><h3>Cotação</h3><p>Você informa o destino e o conteúdo. A LCM Express responde com o valor e o prazo.</p></li>
-        <li class="etapa"><span class="n">02</span><h3>Documentação</h3><p>A LCM Express prepara todos os documentos de embarque.</p></li>
-        <li class="etapa"><span class="n">03</span><h3>Coleta</h3><p>A coleta é agendada no seu endereço, no dia combinado.</p></li>
-        <li class="etapa"><span class="n">04</span><h3>Entrega</h3><p>A LCM Express acompanha sua remessa, avisando quando ocorrer a entrega.</p></li>
-      </ol>
+    </div>
+    <div class="etapas-pin" id="etapas-pin">
+      <div class="etapas-palco">
+        <svg class="etapas-rota" aria-hidden="true" focusable="false"><path class="r-base"/><path class="r-viva"/></svg>
+        <ol class="etapas" id="etapas">
+            <li class="etapa"><figure class="etapa-foto" aria-hidden="true"><img src="/assets/img/fotos/etapa-cotacao-800.webp" srcset="/assets/img/fotos/etapa-cotacao-500.webp 500w, /assets/img/fotos/etapa-cotacao-800.webp 800w, /assets/img/fotos/etapa-cotacao-1100.webp 1100w" sizes="(min-width: 900px) 300px, 40vw" width="800" height="1000" alt="" loading="lazy" decoding="async"></figure><div class="etapa-txt"><span class="n">01</span><h3>Cotação</h3><p>Você informa o destino e o conteúdo. A LCM Express responde com o valor e o prazo.</p></div></li>
+            <li class="etapa"><figure class="etapa-foto" aria-hidden="true"><img src="/assets/img/fotos/etapa-documentacao-800.webp" srcset="/assets/img/fotos/etapa-documentacao-500.webp 500w, /assets/img/fotos/etapa-documentacao-800.webp 800w, /assets/img/fotos/etapa-documentacao-1100.webp 1100w" sizes="(min-width: 900px) 300px, 40vw" width="800" height="1000" alt="" loading="lazy" decoding="async"></figure><div class="etapa-txt"><span class="n">02</span><h3>Documentação</h3><p>A LCM Express prepara todos os documentos de embarque.</p></div></li>
+            <li class="etapa"><figure class="etapa-foto" aria-hidden="true"><img src="/assets/img/fotos/etapa-coleta-800.webp" srcset="/assets/img/fotos/etapa-coleta-500.webp 500w, /assets/img/fotos/etapa-coleta-800.webp 800w, /assets/img/fotos/etapa-coleta-1100.webp 1100w" sizes="(min-width: 900px) 300px, 40vw" width="800" height="1000" alt="" loading="lazy" decoding="async"></figure><div class="etapa-txt"><span class="n">03</span><h3>Coleta</h3><p>A coleta é agendada no seu endereço, no dia combinado.</p></div></li>
+            <li class="etapa"><figure class="etapa-foto" aria-hidden="true"><img src="/assets/img/fotos/etapa-entrega-800.webp" srcset="/assets/img/fotos/etapa-entrega-500.webp 500w, /assets/img/fotos/etapa-entrega-800.webp 800w, /assets/img/fotos/etapa-entrega-1100.webp 1100w" sizes="(min-width: 900px) 300px, 40vw" width="800" height="1000" alt="" loading="lazy" decoding="async"></figure><div class="etapa-txt"><span class="n">04</span><h3>Entrega</h3><p>A LCM Express acompanha sua remessa, avisando quando ocorrer a entrega.</p></div></li>
+          </ol>
+      </div>
     </div>
   </section>
 
@@ -237,6 +270,7 @@
       </div>
       <div class="cotacao rv">
         <form class="cot-form" id="cot" novalidate>
+          <div class="cot-barra" aria-hidden="true"><span></span></div>
           <fieldset class="grupo">
             <legend><span class="g-n">1</span>O que vai enviar</legend>
             <div class="tipos">
@@ -275,6 +309,7 @@
         </form>
         <aside class="resumo" aria-labelledby="res-titulo">
           <h3 id="res-titulo">Resumo do envio</h3>
+          <div class="caixa3d" aria-hidden="true"><div class="cx"><i class="f f-fr"></i><i class="f f-tr"></i><i class="f f-es"></i><i class="f f-di"></i><i class="f f-to"></i><i class="f f-ba"></i></div><i class="cx-sombra"></i></div>
           <dl class="res-lista">
             <div><dt>Tipo</dt><dd id="r-tipo">Documentos</dd></div>
             <div id="r-cont-l" hidden><dt>Conteúdo</dt><dd id="r-cont">—</dd></div>
@@ -294,6 +329,7 @@
 
   <!-- ============ DIFERENCIAIS ============ -->
   <section class="secao escura" id="diferenciais" aria-labelledby="dif-titulo">
+    <div class="dif-fundo" aria-hidden="true"><img src="/assets/img/fotos/ceu-asa-1400.webp" srcset="/assets/img/fotos/ceu-asa-800.webp 800w, /assets/img/fotos/ceu-asa-1400.webp 1400w, /assets/img/fotos/ceu-asa-2200.webp 2200w" sizes="100vw" width="2200" height="1238" alt="" loading="lazy" decoding="async"></div>
     <div class="wrap">
       <div class="cab rv">
         <p class="sobre-tit">Por que a LCM Express</p>
@@ -368,6 +404,7 @@
   <div class="wrap rodape-in">
     <div class="rod-marca"><img src="/assets/img/logo-96.webp" width="78" height="48" alt="LCM Express" loading="lazy"><p>Desde 1997 em Vitória/ES. Envios nacionais e internacionais de documentos, encomendas e cargas. Centro autorizado FedEx para envios internacionais.</p></div>
     <nav aria-label="Rodapé"><a href="#servicos">Serviços</a><a href="#fedex">Centro autorizado FedEx</a><a href="#processo">Como funciona</a><a href="#cotacao">Cotação</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></nav>
+    <p class="rod-gigante" aria-hidden="true" data-deco>LCM Express</p>
     <p class="rod-copy">© <span id="ano">2026</span> LCM Express. Todos os direitos reservados. FedEx é marca registrada da Federal Express Corporation; a LCM Express é um centro autorizado FedEx.</p>
   </div>
 </footer>

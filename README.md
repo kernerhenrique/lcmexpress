@@ -18,7 +18,8 @@ Nada é carregado de fora. As fontes, o logo e o globo ficam dentro do próprio 
 │   ├── js/site.js           menu, abas, etapas, contadores, cotação e o globo que gira
 │   ├── js/globo-dados.js    pontos dos continentes do globo (gerado por ferramentas/gerar-globo.py)
 │   ├── fonts/               Archivo e Source Sans 3 (licença OFL, arquivos .txt ao lado)
-│   └── img/                 logo, favicon, globo e imagem de compartilhamento
+│   ├── img/                 logo, favicon, globo e imagem de compartilhamento
+│   └── img/fotos/           fotos das seções (WebP em 3 tamanhos; origem no item 8)
 └── ferramentas/             só para manutenção: NÃO enviar para a hospedagem
     ├── teste-site.js        teste automático (Playwright)
     ├── gerar-globo.py       gera os pontos do globo e a imagem parada (usada sem JavaScript)
@@ -84,3 +85,22 @@ O teste confere:
 - que nada é carregado de fora.
 
 Precisa do Playwright instalado (`npm i -D playwright`).
+
+## 8. Créditos das fotos
+
+Todas do [Pexels](https://www.pexels.com/license/) (uso livre, inclusive comercial, sem precisar citar). O número é o da foto no Pexels: `https://www.pexels.com/photo/<número>/`.
+
+| Arquivo (`assets/img/fotos/`) | Onde aparece | Pexels |
+|---|---|---|
+| `hero-carga-*` | fundo da abertura | 41411380 |
+| `patio-carga-*` | seção Centro autorizado FedEx | 33824580 |
+| `aba-documentos-*` | aba Documentos | 1768060 |
+| `aba-encomendas-*` | aba Encomendas e amostras | 4440789 |
+| `aba-cargas-*` | aba Cargas | 9749472 |
+| `etapa-cotacao-*` | etapa 01 | 5025639 |
+| `etapa-documentacao-*` | etapa 02 | 6650768 |
+| `etapa-coleta-*` | etapa 03 | 6170458 |
+| `etapa-entrega-*` | etapa 04 | 11381591 |
+| `ceu-asa-*` | fundo de "Por que a LCM Express" | 39188006 |
+
+Nenhuma foto mostra o logotipo da FedEx: a marca aparece só em texto (ver item 4).

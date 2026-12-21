@@ -46,7 +46,9 @@ const ok = (c, m) => { console.log((c ? 'ok    ' : 'FALHA ') + m); if (!c) falha
   ok((await p.innerText('.painel:not([hidden]) .painel-cols > div:first-child h4')).toLowerCase().includes('você separa'), 'colunas invertidas: primeiro "Você separa"');
 
   // etapas acendem com a rolagem
-  await p.locator('#etapas').scrollIntoViewIfNeeded(); await p.evaluate(() => scrollBy(0, 300)); await p.waitForTimeout(300);
+  // no computador a faixa fica presa: rola até o fim do trecho preso; no celular, até a lista
+  await p.evaluate(() => { const pin = document.querySelector('#etapas-pin'); const r = pin.getBoundingClientRect(); scrollTo({ top: r.bottom + scrollY - innerHeight * .6, behavior: 'instant' }); });
+  await p.waitForTimeout(600);
   ok(await p.locator('.etapa.feita').count() === 4, 'as 4 etapas acendem');
 
   // cotação
