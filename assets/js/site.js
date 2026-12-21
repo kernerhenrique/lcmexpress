@@ -47,19 +47,24 @@
       });
     });
   }
-  if (!reduz) { palavras($('.hero h1')); $$('.cab h2').forEach(palavras); }
-  $$('.hero-txt > :not(h1)').forEach(function (e, k) { e.style.setProperty('--k', k); });
+  if (!reduz) $$('.cab h2').forEach(palavras);
+  $$('.hero-txt > *').forEach(function (e, k) { e.style.setProperty('--k', k); });
   $$('.faz').forEach(function (l) { $$('li', l).forEach(function (li, j) { li.style.setProperty('--j', j); }); });
   $$('.lista').forEach(function (l) { $$('li', l).forEach(function (li, j) { li.style.setProperty('--j', j); }); });
 
   /* parallax das fotos grandes */
-  var par = $$('.hero-fundo img, .dif-fundo img, .revela img').map(function (img) { return { img: img, box: img.closest('section') || img.parentNode, k: img.closest('.hero') ? .28 : img.closest('#diferenciais') ? .18 : .08 }; });
+  // folga: quanto a foto pode andar sem mostrar borda (depende do zoom de cada uma no CSS)
+  var par = $$('.hp-foto img, .dif-fundo img, .revela img').map(function (img) {
+    var rev = img.closest('.revela'), hp = img.closest('.hero-painel');
+    return { img: img, box: rev || hp || img.closest('section'), k: hp ? .1 : rev ? .05 : .18, folga: hp ? .045 : rev ? .05 : 1 };
+  });
   var parPend = false;
   function parallax() {
     parPend = false; var vh = innerHeight;
     par.forEach(function (p) {
       var r = p.box.getBoundingClientRect(); if (r.bottom < -100 || r.top > vh + 100) return;
-      var y = p.img.closest('.hero') ? -r.top * p.k : ((r.top + r.height / 2) - vh / 2) * -p.k;
+      var y = ((r.top + r.height / 2) - vh / 2) * -p.k, m = r.height * p.folga;
+      y = Math.max(-m, Math.min(m, y));
       p.img.style.setProperty('--py', y.toFixed(1) + 'px');
     });
   }
@@ -117,73 +122,29 @@
     });
   });
 
-  /* etapas: no computador, faixa horizontal presa na rolagem com a rota se desenhando;
-     no celular, lista vertical com a linha acendendo */
-  var etapas = $$('.etapa'), lista = $('#etapas'), pin = $('#etapas-pin'), rota = $('.etapas-rota');
-  var mqPino = matchMedia('(min-width: 900px) and (min-height: 560px)');
-  var dist = 0, pinTopo = 0, rotaLen = 0, rViva, rPonto, pinos = [];
-  var NS = 'http://www.w3.org/2000/svg';
-  function montaRota() {
-    if (!rota) return;
-    var tw = lista.scrollWidth, pal = pin.firstElementChild.getBoundingClientRect(), lr = lista.getBoundingClientRect();
-    var pts = etapas.map(function (e) { var r = e.getBoundingClientRect(); return [r.left - lr.left + r.width * .5, r.top - pal.top - 56]; });
-    var x0 = Math.max(16, pts[0][0] - r0()), y = pts[0][1];
-    function r0() { return etapas[0].getBoundingClientRect().width * .5 + 20; }
-    var d = 'M' + x0 + ' ' + (y + 18);
-    pts.forEach(function (p, i) {
-      var px = i ? pts[i - 1][0] : x0, py = i ? pts[i - 1][1] : y + 18, mx = (px + p[0]) / 2;
-      d += ' C' + mx + ' ' + (py - 78 * (i % 2 ? -1 : 1)) + ', ' + mx + ' ' + (p[1] + 78 * (i % 2 ? -1 : 1)) + ', ' + p[0] + ' ' + p[1];
-    });
-    rota.setAttribute('viewBox', '0 0 ' + tw + ' ' + pal.height); rota.style.setProperty('--rw', tw + 'px'); rota.style.height = pal.height + 'px';
-    $$('path', rota).forEach(function (p) { p.setAttribute('d', d); });
-    rViva = $('.r-viva', rota); rotaLen = rViva.getTotalLength(); rViva.style.strokeDasharray = rotaLen;
-    $$('.r-pin, .r-ponto', rota).forEach(function (c) { c.remove(); });
-    pinos = pts.map(function (p) { var c = document.createElementNS(NS, 'circle'); c.setAttribute('class', 'r-pin'); c.setAttribute('cx', p[0]); c.setAttribute('cy', p[1]); c.setAttribute('r', 7); rota.appendChild(c); return c; });
-    rPonto = document.createElementNS(NS, 'circle'); rPonto.setAttribute('class', 'r-ponto'); rPonto.setAttribute('r', 8); rota.appendChild(rPonto);
-  }
-  function medePino() {
-    var ativo = mqPino.matches && !reduz && !!pin;
-    document.documentElement.classList.toggle('pino', ativo);
-    if (!ativo) { pin && pin.style.removeProperty('--altura'); lista.style.removeProperty('--x'); rota && rota.style.removeProperty('--x'); acende(); return; }
-    lista.style.setProperty('--x', '0px'); rota.style.setProperty('--x', '0px');
-    dist = Math.max(0, lista.scrollWidth - innerWidth);
-    pin.style.setProperty('--altura', (innerHeight + dist) + 'px');
-    pinTopo = pin.getBoundingClientRect().top + scrollY;
-    montaRota(); acende();
+  /* etapas: a linha do tempo se desenha com a rolagem; cada etapa acende quando a linha chega no número dela */
+  var etapas = $$('.etapa'), trilho = $('.lt-trilho'), caixaLt = $('.linha-tempo');
+  function medeTrilho() {
+    if (!trilho || !etapas.length) return;
+    var base = caixaLt.getBoundingClientRect().top, n1 = $('.n', etapas[0]).getBoundingClientRect(), n2 = $('.n', etapas[etapas.length - 1]).getBoundingClientRect();
+    trilho.style.top = (n1.top + n1.height / 2 - base) + 'px';
+    trilho.style.height = Math.max(0, (n2.top + n2.height / 2) - (n1.top + n1.height / 2)) + 'px';
+    acende();
   }
   function acende() {
-    if (reduz) { etapas.forEach(function (e) { e.classList.add('feita'); }); return; }
-    if (document.documentElement.classList.contains('pino')) {
-      var p = dist ? Math.min(1, Math.max(0, (scrollY - pinTopo) / dist)) : 1, x = -p * dist;
-      lista.style.setProperty('--x', x.toFixed(1) + 'px'); rota.style.setProperty('--x', x.toFixed(1) + 'px');
-      var antes = (scrollY - pinTopo) > -innerHeight * .35;
-      var k = antes ? Math.min(1, .1 + p * .9) : 0;
-      if (rViva) { rViva.style.strokeDashoffset = rotaLen * (1 - k); var pt = rViva.getPointAtLength(rotaLen * k); rPonto.setAttribute('cx', pt.x); rPonto.setAttribute('cy', pt.y); rPonto.style.opacity = antes ? 1 : 0; }
-      etapas.forEach(function (e, i) {
-        var feita = antes && pinos[i] && rotaLen * k >= comprimentoAte(i) - 4;
-        e.classList.toggle('feita', !!feita); pinos[i] && pinos[i].classList.toggle('feito', !!feita);
-      });
-      return;
-    }
-    var alvo = innerHeight * .7;
-    etapas.forEach(function (e) { e.classList.toggle('feita', e.getBoundingClientRect().top < alvo); });
+    if (!trilho) return;
+    if (reduz) { trilho.style.setProperty('--prog', 1); etapas.forEach(function (e) { e.classList.add('feita'); }); return; }
+    var alvo = innerHeight * .62, r = trilho.getBoundingClientRect();
+    var p = r.height ? Math.min(1, Math.max(0, (alvo - r.top) / r.height)) : 0;
+    trilho.style.setProperty('--prog', p.toFixed(4)); trilho.style.setProperty('--ponto', p > 0 && p < 1 ? 1 : 0);
+    etapas.forEach(function (e) { var n = $('.n', e).getBoundingClientRect(); e.classList.toggle('feita', n.top + n.height / 2 <= alvo + 1); });
   }
-  var cache = [];
-  function comprimentoAte(i) {
-    if (cache.len === rotaLen && cache[i] != null) return cache[i];
-    if (cache.len !== rotaLen) { cache = []; cache.len = rotaLen; }
-    var cx = +pinos[i].getAttribute('cx'), lo = 0, hi = rotaLen;
-    for (var n = 0; n < 24; n++) { var m = (lo + hi) / 2; if (rViva.getPointAtLength(m).x < cx) lo = m; else hi = m; }
-    return (cache[i] = hi);
-  }
-  if (lista) {
+  if (trilho) {
     var pend = false;
     addEventListener('scroll', function () { if (!pend) { pend = true; requestAnimationFrame(function () { pend = false; acende(); }); } }, { passive: true });
-    var tm; addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(medePino, 120); });
-    if (mqPino.addEventListener) mqPino.addEventListener('change', medePino);
-    medePino();
-    addEventListener('load', medePino);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(medePino);
+    var tm; addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(medeTrilho, 120); });
+    medeTrilho(); addEventListener('load', medeTrilho);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(medeTrilho);
   }
 
   /* cotação */
