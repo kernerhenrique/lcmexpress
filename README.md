@@ -92,15 +92,17 @@ Todas do [Pexels](https://www.pexels.com/license/) (uso livre, inclusive comerci
 
 | Arquivo (`assets/img/fotos/`) | Onde aparece | Pexels |
 |---|---|---|
-| `hero-carga-*` | fundo da abertura | 41411380 |
-| `patio-carga-*` | seção Centro autorizado FedEx | 33824580 |
-| `aba-documentos-*` | aba Documentos | 1768060 |
-| `aba-encomendas-*` | aba Encomendas e amostras | 4440789 |
-| `aba-cargas-*` | aba Cargas | 9749472 |
-| `etapa-cotacao-*` | etapa 01 | 5025639 |
-| `etapa-documentacao-*` | etapa 02 | 6650768 |
-| `etapa-coleta-*` | etapa 03 | 6170458 |
-| `etapa-entrega-*` | etapa 04 | 11381591 |
+| `hero-carga-*` | foto grande do início | 41584847 |
+| `cargueiro-*` | seção Centro autorizado FedEx | 31719403 |
+| `serv-documentos-*` | aba Documentos | 6077600 |
+| `serv-encomendas-*` | aba Encomendas e amostras | 4440789 |
+| `serv-cargas-*` | aba Cargas | 4481534 |
+| `faz-cotacao-*` | galeria "A LCM Express faz por você": Cotação | 34211768 |
+| `faz-documentacao-*` | galeria: Toda a documentação | 8730998 |
+| `faz-embalagem-*` | galeria: Orientação de embalagem | 4247770 |
+| `faz-coleta-*` | galeria: Agendamento da coleta | 13443801 |
+| `faz-rastreamento-*` | galeria: Rastreamento | 5025493 |
+| `faz-pendencias-*` | galeria: Resolução de pendências | 7709287 |
 | `ceu-asa-*` | fundo de "Por que a LCM Express" | 39188006 |
 
 Nenhuma foto mostra o logotipo da FedEx: a marca aparece só em texto (ver item 4).

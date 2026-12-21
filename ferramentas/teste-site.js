@@ -27,7 +27,7 @@ const ok = (c, m) => { console.log((c ? 'ok    ' : 'FALHA ') + m); if (!c) falha
   await p.click('#globo-pausa'); const d3 = await p.textContent('#globo-dest'); const px1 = await p.locator('#globo').screenshot(); await p.waitForTimeout(1500); const px2 = await p.locator('#globo').screenshot();
   ok(px1.equals(px2) && (await p.getAttribute('#globo-pausa', 'aria-pressed')) === 'true', 'Pausar congela o globo');
   await p.click('#globo-pausa');
-  ok((await p.innerText('#proc-titulo')).includes('a LCM Express cuidará de todo o processo') && await p.locator('.faz li').count() === 6, 'seção "a LCM Express cuida de tudo" com 6 itens');
+  ok((await p.innerText('#proc-titulo')).includes('a LCM Express cuidará de todo o processo') && await p.locator('.faz li:not([aria-hidden])').count() === 6, 'seção "a LCM Express cuida de tudo" com 6 itens');
   ok(await p.locator('#depoimentos, .depoimentos').count() === 0, 'sem depoimentos');
 
   // abas dos serviços (clique e teclado)
